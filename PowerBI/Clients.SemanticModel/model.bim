@@ -1,0 +1,138 @@
+{
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-NZ",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-NZ",
+    "tables": [
+      {
+        "name": "Clients",
+        "columns": [
+          {
+            "name": "customer",
+            "dataType": "string",
+            "sourceColumn": "customer",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "channel",
+            "dataType": "string",
+            "sourceColumn": "channel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "visits",
+            "dataType": "int64",
+            "sourceColumn": "visits",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "units",
+            "dataType": "int64",
+            "sourceColumn": "units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gross",
+            "dataType": "double",
+            "sourceColumn": "gross",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "discount",
+            "dataType": "double",
+            "sourceColumn": "discount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "goods",
+            "dataType": "double",
+            "sourceColumn": "goods",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "freight",
+            "dataType": "double",
+            "sourceColumn": "freight",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "support",
+            "dataType": "double",
+            "sourceColumn": "support",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "revenue",
+            "dataType": "double",
+            "sourceColumn": "revenue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "direct_cost",
+            "dataType": "double",
+            "sourceColumn": "direct_cost",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "contribution",
+            "dataType": "double",
+            "sourceColumn": "contribution",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "margin",
+            "dataType": "double",
+            "sourceColumn": "margin",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Net sales",
+            "expression": "SUM('Clients'[revenue])",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          },
+          {
+            "name": "Contribution NZD",
+            "expression": "SUM('Clients'[contribution])",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          },
+          {
+            "name": "Contribution rate",
+            "expression": "DIVIDE([Contribution NZD], [Net sales])",
+            "formatString": "0.00%;(0.00%);0.00%"
+          },
+          {
+            "name": "Loss accounts",
+            "expression": "CALCULATE(DISTINCTCOUNT('Clients'[customer]), 'Clients'[contribution] < 0) + 0",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Delivery cost",
+            "expression": "SUM('Clients'[freight])",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Clients",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = Binary.Decompress(Binary.FromText(\"ZZbLbmM3DIb3BfomiiCK1G3dPkHRfZFm3IyBmXhgO/P8/X7ZDpB2k8TOOST136iX98v19P1wTi9fn9/eDt/Sz+PleL2k9zf9fD2fLpf05Xh5Ob2/XdPr6fTlkv45H46vX6/p8v7jx+l8TefDz8Pb+4HHzoeX618vp8s1vZzerufj3+/X4+ktfX8+vx7ffv3lt2Lpj8P1+fgttZJstEhR1/Bckkfvua5Ue8yZW09WumefKZbnOZKvVnoeluos0fK0ZBa95JUKrxVT8Zp+P15uXU/nVC31OpM1n50GZqPmNtLyyVvU7TXPmmzNPEayqOY5nLYl9nNho+TZd3mPaGrg6c/z85cDM6QZzFpmKbkl87L2RF7KzDFTmzX3xllWbosWsUru/MEkJY+aWq8rr6Hac84Wqh0PZDS3U7S1NlS817bnbr4y34e3HMCzluAyX255aW4bkS354K3pKt3XqFOl2ydcvCevPY01h2BpRhd4mKvnSbsxdOLkRteaenAG2vWlI/X01ICppqeSy1heh8r3ByqVopqslborR88dAqrVksOg3HI3oZYriI/VWnYYqNN3y2actOzRwcSrao8HKrZSh2CLEUvFHQQDMlVzoo7YpeYSVOZhK/e0wFafvXncC3f32JjM/2llUrV3COJ3NNAVqDCfB6CPngNw4HFKUhXepRpQ56iIyRBt31oc8LY7rDssIqtKwSjRINQr04ygGFztqQvyWWpSsqGaWaFidAEFQgGqEZY99vzYRVK08iEX3mBUwHappfiEmuQO5kZn0M/mSBEFwnIAMSqn1VbNU+VgbdPZ6wbG7LNYLK0adOiqC8DIAoFLdlUFhwxA+cmRXBPXKtlYLGQFpatE7nVT6q0vNagPufC2BLcqpaT3dcMYRxZh3hhVfm9OIRvdcTH/ZuKS0XBM0LtDjkqlFs75SBfgHXqIt6VFbzZv6VLW2FbE8LJ/C0yAIUgQ393GwBbSkHHmbBv0ORCd6scnbBRhbSmarApFR9ICtwIOYInYub0l3vne21K3wZFa63ktsYWi0I+aLKhTk3bHB2XUMdGlmZCvSBxNRS2IhsZ9SjvuG7TWjIKIGEWqw1MjNaEfYq0MLK7C/UMyTsJIxt136YFRfd3sYvIpvmVKFKRg8Qm5+JZARuxghO3tlrtQegNmfAIGyZp3DuwgIWAwoCirJTRuTQt7Eq3eZWVCM4qQriR0y8pWt7hH7+hjbWrnA5UQrBMme1OsVwy9p0MDG/RRCShLuyUIkiOmw2nZRG4t9YHk5+Z1zO4bmfVAhjfmXJpk7mCf7gLdaIKMFBJ7N4CAECKDIZRkM0K55ioeVhPu4rPE6hSv5b+iiRUKxaK1Vys5jkSwONhyGhRDOEYfZDlG8J31BddvWrUMOaz82gqiVn27I2PaO65NNncSVBYBs8++qvadK2R3Qu5NVJBsyNxwqnCa6L9tVBYRpo1EnN9RkeGjyUXyJEMPoCf+KtVYztIxoYyxgxU7lHADLqqcEOQFUbaET4x7tJurvH/WDD06Ge2035qpZSu4RiPpi0DwvYFCtoffXohL1IClfWTfm1ts2Y1Zu4ETjxCWkIckqSBTyBKXGA83gQjaRxxsdGduotnLGDt5K4nvys85OVpdt41d167dPlSjvC1pktd77yFyXBy62GzlMR+KdWgB8d5iatGOgqFZXU9N1xnfnCK3kCBZz59CeOr2UjR03/gLg71CWTXCQHwswoBPTdcOscxhbXZG4GJCAjQ9oOnZ5OowHilMFuiO0mF4X2VQtAibErIWhYlRI5tNt6SBELW7ShN+HFLL7JbCs9vYuMyPnOH+IL+2JmL29UhKXG3Mm8iJHRPG+hbdKqqVmtwBdQP0hQviFgNEsEqvz7hwAWAYTNO3l6Lc3djGkBvRMdTCFnuTNsE21VG5fW0mcEvNtsN32KwyKyx+LCdinEfaRoVtoDXnpNE+vuGttcWpiOROUnWdaxCYyb0nJ9B6v92SqIyb/gU=\", BinaryEncoding.Base64), Compression.Deflate),",
+                "    Rows = Csv.Document(Raw, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"customer\", type text}, {\"channel\", type text}, {\"visits\", Int64.Type}, {\"units\", Int64.Type}, {\"gross\", type number}, {\"discount\", type number}, {\"goods\", type number}, {\"freight\", type number}, {\"support\", type number}, {\"revenue\", type number}, {\"direct_cost\", type number}, {\"contribution\", type number}, {\"margin\", type number}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

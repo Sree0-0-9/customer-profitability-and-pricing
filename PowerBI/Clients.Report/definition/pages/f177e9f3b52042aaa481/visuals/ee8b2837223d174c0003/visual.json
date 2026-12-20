@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "ee8b2837223d174c0003",
+  "position": {
+    "x": 650,
+    "y": 370,
+    "z": 3,
+    "width": 610,
+    "height": 330,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clients"
+                    }
+                  },
+                  "Property": "customer"
+                }
+              },
+              "queryRef": "Clients.customer",
+              "nativeQueryRef": "customer"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clients"
+                    }
+                  },
+                  "Property": "Net sales"
+                }
+              },
+              "queryRef": "Clients.Net sales",
+              "nativeQueryRef": "Net sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clients"
+                    }
+                  },
+                  "Property": "Delivery cost"
+                }
+              },
+              "queryRef": "Clients.Delivery cost",
+              "nativeQueryRef": "Delivery cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clients"
+                    }
+                  },
+                  "Property": "Contribution NZD"
+                }
+              },
+              "queryRef": "Clients.Contribution NZD",
+              "nativeQueryRef": "Contribution NZD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clients"
+                    }
+                  },
+                  "Property": "Contribution rate"
+                }
+              },
+              "queryRef": "Clients.Contribution rate",
+              "nativeQueryRef": "Contribution rate"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,14 @@
+DEFINE
+    MEASURE 'Clients'[Net sales] = SUM('Clients'[revenue])
+    MEASURE 'Clients'[Contribution NZD] = SUM('Clients'[contribution])
+    MEASURE 'Clients'[Contribution rate] = DIVIDE([Contribution NZD], [Net sales])
+    MEASURE 'Clients'[Loss accounts] = CALCULATE(DISTINCTCOUNT('Clients'[customer]), 'Clients'[contribution] < 0) + 0
+    MEASURE 'Clients'[Delivery cost] = SUM('Clients'[freight])
+EVALUATE
+ROW(
+    "Net sales", [Net sales],
+    "Contribution NZD", [Contribution NZD],
+    "Contribution rate", [Contribution rate],
+    "Loss accounts", [Loss accounts],
+    "Delivery cost", [Delivery cost]
+)
