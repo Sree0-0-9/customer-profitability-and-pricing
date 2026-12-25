@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "ee8b2837223d174c0603",
+  "position": {
+    "x": 650,
+    "y": 370,
+    "z": 3,
+    "width": 610,
+    "height": 330,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "customer"
+                }
+              },
+              "queryRef": "Study.customer",
+              "nativeQueryRef": "customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "scenario"
+                }
+              },
+              "queryRef": "Study.scenario",
+              "nativeQueryRef": "scenario"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Contribution NZD"
+                }
+              },
+              "queryRef": "Study.Contribution NZD",
+              "nativeQueryRef": "Contribution NZD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Change NZD"
+                }
+              },
+              "queryRef": "Study.Change NZD",
+              "nativeQueryRef": "Change NZD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Expected units"
+                }
+              },
+              "queryRef": "Study.Expected units",
+              "nativeQueryRef": "Expected units"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Unit quote NZD"
+                }
+              },
+              "queryRef": "Study.Unit quote NZD",
+              "nativeQueryRef": "Unit quote NZD"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

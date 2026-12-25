@@ -1,0 +1,277 @@
+{
+  "number": "06",
+  "title": "Pricing under pressure",
+  "lens": "Commercial finance",
+  "tool": "Regression",
+  "prompt": "Can a loss making account sustain a higher quote?",
+  "kind": "Extension",
+  "author": "Sreenath Suman",
+  "headline": "-1.71 elasticity",
+  "question": "Would a higher price repair the C15 loss?",
+  "decision": "Returning C15 to list price covers direct costs but misses a 20% margin. Compare a new quote with the market and test the risk of losing volume.",
+  "method": [
+    "Reconciled 996 order IDs and 30 customer contributions to the existing case. The order file has no historical market series. A separate fictional 104 week panel varies the price independently and simulates three like for like offers per week.",
+    "OLS of log weekly units on log own price and log median competitor price gave elasticity -1.71 (95% HC3 interval -1.84 to -1.57). This is a synthetic pooled response, not measured C15 behaviour.",
+    "Reference = median of the last 13 weekly medians. Scenario units = base units times (quote / base price) raised to the elasticity. Target price = direct cost per unit / 0.8. Calculations use unrounded prices, unlike the original cent ceiling.",
+    "The response scenarios use coefficient interval endpoints, not prediction limits. Check the in_range flag for extrapolation and pilot changes with real quotes. The market series cannot validate the original distributor assumptions."
+  ],
+  "views": [
+    {
+      "label": "Estimate",
+      "chart": "C15 contribution under four renewal prices",
+      "bars": [
+        [
+          "Current",
+          -593.16,
+          "$"
+        ],
+        [
+          "List",
+          489.36,
+          "$"
+        ],
+        [
+          "Market",
+          214.77,
+          "$"
+        ],
+        [
+          "Target",
+          877.23,
+          "$"
+        ]
+      ],
+      "cards": [
+        [
+          "Elasticity",
+          "-1.71"
+        ],
+        [
+          "Market unit",
+          "$22.97"
+        ],
+        [
+          "Target unit",
+          "$27.47"
+        ],
+        [
+          "Volume at target",
+          "160"
+        ]
+      ],
+      "finding": "At a 20% margin the required price is 19.6% above the synthetic benchmark. Estimated demand changes from 278 to 160 units. Test consolidated freight before requoting.",
+      "headers": [
+        "Price basis",
+        "Per unit",
+        "Vs market",
+        "Units",
+        "Contribution"
+      ],
+      "rows": [
+        [
+          "Current",
+          "$19.85",
+          "-13.6%",
+          "278",
+          "-$593"
+        ],
+        [
+          "List",
+          "$24.50",
+          "+6.7%",
+          "194",
+          "$489"
+        ],
+        [
+          "Market",
+          "$22.97",
+          "+0.0%",
+          "217",
+          "$215"
+        ],
+        [
+          "Target",
+          "$27.47",
+          "+19.6%",
+          "160",
+          "$877"
+        ]
+      ],
+      "note": "All costs scale with units, including delivery and support. Volumes are expected values rounded for display. This is a sensitivity test, not a validated customer forecast."
+    },
+    {
+      "label": "More responsive",
+      "chart": "C15 contribution under four renewal prices",
+      "bars": [
+        [
+          "Current",
+          -593.16,
+          "$"
+        ],
+        [
+          "List",
+          475.27,
+          "$"
+        ],
+        [
+          "Market",
+          210.46,
+          "$"
+        ],
+        [
+          "Target",
+          838.54,
+          "$"
+        ]
+      ],
+      "cards": [
+        [
+          "Elasticity",
+          "-1.84"
+        ],
+        [
+          "Market unit",
+          "$22.97"
+        ],
+        [
+          "Target unit",
+          "$27.47"
+        ],
+        [
+          "Volume at target",
+          "153"
+        ]
+      ],
+      "finding": "At a 20% margin the required price is 19.6% above the synthetic benchmark. Estimated demand changes from 278 to 153 units. Test consolidated freight before requoting.",
+      "headers": [
+        "Price basis",
+        "Per unit",
+        "Vs market",
+        "Units",
+        "Contribution"
+      ],
+      "rows": [
+        [
+          "Current",
+          "$19.85",
+          "-13.6%",
+          "278",
+          "-$593"
+        ],
+        [
+          "List",
+          "$24.50",
+          "+6.7%",
+          "188",
+          "$475"
+        ],
+        [
+          "Market",
+          "$22.97",
+          "+0.0%",
+          "212",
+          "$210"
+        ],
+        [
+          "Target",
+          "$27.47",
+          "+19.6%",
+          "153",
+          "$839"
+        ]
+      ],
+      "note": "All costs scale with units, including delivery and support. Volumes are expected values rounded for display. This is a sensitivity test, not a validated customer forecast."
+    },
+    {
+      "label": "Less responsive",
+      "chart": "C15 contribution under four renewal prices",
+      "bars": [
+        [
+          "Current",
+          -593.16,
+          "$"
+        ],
+        [
+          "List",
+          503.86,
+          "$"
+        ],
+        [
+          "Market",
+          219.17,
+          "$"
+        ],
+        [
+          "Target",
+          917.69,
+          "$"
+        ]
+      ],
+      "cards": [
+        [
+          "Elasticity",
+          "-1.57"
+        ],
+        [
+          "Market unit",
+          "$22.97"
+        ],
+        [
+          "Target unit",
+          "$27.47"
+        ],
+        [
+          "Volume at target",
+          "167"
+        ]
+      ],
+      "finding": "At a 20% margin the required price is 19.6% above the synthetic benchmark. Estimated demand changes from 278 to 167 units. Test consolidated freight before requoting.",
+      "headers": [
+        "Price basis",
+        "Per unit",
+        "Vs market",
+        "Units",
+        "Contribution"
+      ],
+      "rows": [
+        [
+          "Current",
+          "$19.85",
+          "-13.6%",
+          "278",
+          "-$593"
+        ],
+        [
+          "List",
+          "$24.50",
+          "+6.7%",
+          "200",
+          "$504"
+        ],
+        [
+          "Market",
+          "$22.97",
+          "+0.0%",
+          "221",
+          "$219"
+        ],
+        [
+          "Target",
+          "$27.47",
+          "+19.6%",
+          "167",
+          "$918"
+        ]
+      ],
+      "note": "All costs scale with units, including delivery and support. Volumes are expected values rounded for display. This is a sensitivity test, not a validated customer forecast."
+    }
+  ],
+  "axis": "customer",
+  "split": "scenario",
+  "metrics": [
+    "contribution",
+    "change",
+    "units",
+    "price"
+  ]
+}

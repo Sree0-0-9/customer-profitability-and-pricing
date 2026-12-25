@@ -1,0 +1,11 @@
+DEFINE
+    MEASURE 'Study'[Contribution NZD] = IF(HASONEVALUE('Study'[scenario]), SUM('Study'[contribution]))
+    MEASURE 'Study'[Change NZD] = IF(HASONEVALUE('Study'[scenario]), SUM('Study'[change]))
+    MEASURE 'Study'[Expected units] = IF(HASONEVALUE('Study'[scenario]), SUM('Study'[units]))
+    MEASURE 'Study'[Unit quote NZD] = IF(HASONEVALUE('Study'[scenario]), SELECTEDVALUE('Study'[price]))
+EVALUATE
+SUMMARIZECOLUMNS('Study'[customer], 'Study'[scenario],
+    "Contribution NZD", [Contribution NZD],
+    "Change NZD", [Change NZD],
+    "Expected units", [Expected units],
+    "Unit quote NZD", [Unit quote NZD])

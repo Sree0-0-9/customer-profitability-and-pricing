@@ -1,0 +1,115 @@
+{
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-NZ",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-NZ",
+    "tables": [
+      {
+        "name": "Study",
+        "columns": [
+          {
+            "name": "customer",
+            "dataType": "string",
+            "sourceColumn": "customer",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "scenario",
+            "dataType": "string",
+            "sourceColumn": "scenario",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sensitivity",
+            "dataType": "string",
+            "sourceColumn": "sensitivity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "price",
+            "dataType": "double",
+            "sourceColumn": "price",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "market",
+            "dataType": "double",
+            "sourceColumn": "market",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gap",
+            "dataType": "double",
+            "sourceColumn": "gap",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "units",
+            "dataType": "double",
+            "sourceColumn": "units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "contribution",
+            "dataType": "double",
+            "sourceColumn": "contribution",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "change",
+            "dataType": "double",
+            "sourceColumn": "change",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "in_range",
+            "dataType": "double",
+            "sourceColumn": "in_range",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Contribution NZD",
+            "expression": "IF(HASONEVALUE('Study'[scenario]), SUM('Study'[contribution]))",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          },
+          {
+            "name": "Change NZD",
+            "expression": "IF(HASONEVALUE('Study'[scenario]), SUM('Study'[change]))",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          },
+          {
+            "name": "Expected units",
+            "expression": "IF(HASONEVALUE('Study'[scenario]), SUM('Study'[units]))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Unit quote NZD",
+            "expression": "IF(HASONEVALUE('Study'[scenario]), SELECTEDVALUE('Study'[price]))",
+            "formatString": "\"$\"0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Study",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = Binary.Decompress(Binary.FromText(\"nZpPbyS3EcXv/iw9DZJV/Hc2fEtuuQebheAIgbWGVhsg3z6/R6pHox2OD20Yhsoz09VkVb16r8ivP76/ffvj6XX7/vXp5cvr87ft+9PL9+e35/8+v/1v+/P1+evT9seX1/88vW2/f/lz+/Hy/PZ9+/rt5e31+V8/3p6/vWxf//3l5fen7fnln6/645dfQ9x+/fH6+vTytv32/e35jy9vT1tKe05Wa++WZPQa5j/bJewhdk8lxbjFmn0Pxz9bjF7C3sPtdz8+HJ7+9vz91o3v+fqFT274ZSkltJL4ZY59x4rBLbctJl5q7ynW0FLlJbymPXyYw8/f5x7cLujj4T97+njH0sueeo2xpdBZT/Ow15ZywEndrPa9Xa3p6B9fXn+/dcSr9laDlVrtbud49VbMnVeIOezWMu/evG4t97z3UmpwT3G7pFZ872ap51z7cJWWUSqWWg4W2yJKzjuwJVtJ7WaNzkbtrSyXP9ycCVH2tufeW+ykxOYsZG8eO69f2+Zsqj6a1nRyLj4lpt2KlVx45uap2u6leytRmxTYjnC1hptldDpv2fjKIjqVBGAvay171JN57biZntxjCLjHvMTA8visW6tterJlcFhvshRsEZwQcs6Ef2vebxaYS+qPcnO4OROcmknbmkOmbG1T4e6JTONfHphbVMa/W9PJueA0ciD27N5arqzEMsHxHGOwvPF3P/6eTn4OTQq7h+opeM/3oYmRrQmxEGWre81AU+zFyQHcZP5OuDJiY913qy1Uo7aGK1/EJhK/ECg+9/vYsALrgSLVEj7WZ3jdmz2KjZ8rnFR2Vh3IJLDLnVCRwR5LLXWr5J0waFrTybnY5Fb3FHvNJbJi9nkAWfHqpW3Gz0I+rOlmEZ2Qas25h7IonBY6Ox636pEtAsxyTzQOkJQciK2ReW271FYoX0oqUBjDUb6PDSXanPIG5Bd5YCUQHSJt2rjr+i452p7CaunTzZnYpFRJrRpLypEqCnGP5FXtLJImFMmzD3M4ORebpB6aQ4serG/WTWBJCncaCLuK08OaXu5CU/ZKBgWjhn/2EoFK0kuVQIMpfCWVpvcl93dKlG+BOHRY+nb9MPFT1qQgExf6yn1rC4BuS03g2W8jk2OiiOz2m59CU06FpvTI7qsPgOYbLdLJZ1BbnGUrhRTKhzWdnAtNJX8pCmoj10KtUkX4TKl37Wih36SrNdwsyiZ6C+z5z7EZZUPvTvSirRf2CE6VaThps9YabnvolZYJpiWDlajEUg0TPusyOjyLnmV5Qdl4EDHgJQqY8rFAKsn/Kjr1HKjRpsVjPGeHDYDJtM+o2s2FF8jE6rCmk5OgJt4XzKBrdAKrDoWCTcGYlJ90udYPa7pZREehjdCSeB+dUEgfMJNk4yMLkc1i+/Hge2nimg4bvZTWd4NUEUufoNaWwaEfqSmle94RqMnokImttPCJqZEHpa+WPt2cig39vhBxS+KwYGkgpWs3yBtlBXz3cljTyUmmBq1JITUj0mlz6w1UzxBS/iQ2bG8+rOlmEZsEweseF9yW/0dpEPqtkU1mjZdu8GaaAiwChgPGQTEupMMOireYwc/hqK/JQGN7PIf7GqUqG1ivvqjq/1ggoAoE+cPK6eekToCcB5INaEiQwwYRrXzKCthGkgQela7mcHNS6aDhduejHtWLWyDzoAcoDjgRxAfBZYc1/awCBIWFJduieGhaNB7RfeAPEw7qpNyGSADLWGUb5X+BjmS6OsgFcRuuaLWPOAH8oy6SQZwApSomZ7ecILF5H3v+U4Bwc06L0kbpNFQICiIbxYQyaFRV0CZCgA9r+jgZHYRNbWaOTMlkNW0nRKSNegWLBZsOa3pZUAKD6gXyOt9RAmgeu+78FiYN4eTxbOFWtQEwtCTGQCJCd8KHiZsHYwJDnRPje64WYkPyQSu3nm6nBFBIADQt1z3cnIlL43UTeAyzLEUMQNkNPSMcfYM9QQgOazo5qXGGukA3oAlxExULFBxIJyDrfZcyfbeGmxUhABLpF3XBbmmZ0SiOTXoHkUaZZ2j7BjRBpPlPJuxiBFBFuB3traMjh6v1eAAlTs+qqyEOz02DSdd2q3JIufy46cRz4wGQntet6jOZqsmNOkXvALkZzQDHtX5Y08lJukZxtuqAeaLnA+dIwxTJtx5mdJpdreFmER2LpCeJtFA5kQ7eYYNbV9kDAVZiEvFomhag2roYwAUAIA8QuzmIIMjTejzg1QxCkBdkmo4DmCGhQILyCbZTkrPb736Kz7kJQYR30kYhNEXDqQjsZ20WAsdEapy9A+cOc/g5O2GDtDnkSQ1aE7birI/axDkU2zWgiYc1Ha2kaAAcaZOrCVsjLNANEUBQkDeHbXRNJ0qDHmaeThKoOWRJYpQ3zX2W0GpQAMDRIhNxuk+IAIYV+AEviky8XSRL4+P2MErnZgXsfxq0lOXRc2mqbntuUPgaSSLxUx5zNYefk1EikVEgsA82T82garZjsDnYNBmfm2L2bk1HyyixDeDxgh7Q7+Fv6kE9z1muUzEOFknHRwnuJnKd+PneSpXMe8+8RyODvFrUlR4Esch6Owe90PkApeXyh5tTIaI/8Bc8zQXbkgb0YSSKsU+B8OV4NYeTkyMDUlujNXiiyXJIIkvsGZ5Km2NDD2t6uQtOneBDKsU7ftBhZpKLymq0QchOPUERwXDAp5iCp6G75tdXEzeriQHyGSwGOftC9gB9xECS0G4DIz5yc4jwc2DODQzoA7sWRRPKyB7ojfAukdISEcgEv1rTydk5G6qzQZlcgt8KnaHQZVGSTV6J09WabhZlU8WapGnvd6yj2dA6kEC1mBoQAkXlRYXA16kYKELfLg4tgTy4YH3GZj0voD4rxRYWDYhHwHBNoFNuSTXA4zenB3fIdm5gEEVFyVeYFZJq00iNfqPxQRc2I3noRldzuDkJbBQGWUx3pQ9V6BzyF8DU+C0geyBdvMO7Nf2sThASLK0uZY8EKFjGj0tUu+lsYlW8KFYkLz00J9eYurGrFRnenD40XD2cGqBma77HNU0NeE/oCMByWz9FpxfNl8sffs5EaGxUBb2CxrKV1ZONJdPJVf0BPEIoHObwcjJAASyoA7IhVBusEAyCbUPq0FsIUumid2v6WTFskK+hPlb0ICFYE0vQYc8u9NG8LIMPJrZcg+ZnfJUOKKZPk2JZc+NWowN+Y4Ot9BU9ENsUE23t0xmPzvri4xI6NzmoBcFgvCuoniTgUSaAdCd3EEDQO8jpuzWdnBRAWYonBKWl4M50atOS0ppfGe/ghzXdLAUQSdThuEsBRNizmqXWo/PSSDluTiUBaUBfpWQ0EmUPWw+j+wyimB6NDXJAwC6mboMXOGJu834rTy9ObqPsHoQnnZsbmGtCjTQs3jRLKmFnn4DsLp6rY3S3qzm8nIuPNdcchwU7wpsiAEFAeR8pb1Hjvas53CxGB0hKKGYo/Y4amOs4UyfhcYxOwWtY6AQ7jXgoGNgGzJu+3w5TftazAx5XVYArdVpTEfZtQyveLA9+mB/Kn3RueCD1k1T8Y0zvkIAdYU2oQo2bLh/0fFjTyUlykJFuaGBCAOmBxAs0Q45uXTkAtMWrNdwsek/NgAoFtKgdHWhmGB2gCe00mlzt3jWvhpPEDDUQW7/oTE7nnr3B5oaj9eggAxZqcovOQ7wLMZZuzLcLBE7TGCrer336OcUNSIRdTRC9p1ZJdkY4NtXjNhQxwSP/DnP4Odl7oIUCmYzKrqj8ov02iRgKh8KA/5bDmn6W4FZWfia4pUBrqqp33Y8QnKG3N5qOjvA64kfXDS4U5xjBsOY47xek9QBhhJQwL+4X6NaBm076eOVP/ZUGQQQfVtDJAQJSQIBA8qaWdBEIwViTQlYk8x1mpV7+bg4/p6UpXLdBb4MV9QmPGo2ZDrApHKj1Dqq/W9PRasoTLHc61T3ywLvpZ6PUu44pNPQgxXQnhPJ1DcXhdK4oabxcnS0I74W0HiC4LijRuBYTUohktXEeiyS87bKt6jTvYZBOzg9i7TrlNcl2UyqArQiSGtDoXUfaUXTmMIefk0EyCCGLcJ0QBM1/g1gzlKEB6cgi1MphTT8rmq1pG1161bqhxKR40Tgp7133iqqmOqU00RP6ks4ZiJFO0KIoq8BxuDo/PjALn8YHnh/fBkknbxzgQgBD+4bfjkNuVFBC9PHyySTAr+ZwcvbGgcax4tCV3VXJkARmTpsbs3oS5d2aXhYcge9X3Vm55wiFcMSsN5yohsyu42QLp8WlNrtIgWAJ9nCY+FnfOBCMAZVxVT3oQTitKbE/j4GjToIfVs+5CYKQU5fqUtBQHSI8CCpqnm1owiEIar+aw83ZozkSEnRCp+QxngfwAB9d42gwL6Ob58OaflbFA+3NbMuyeFw3fYp0NfUfqZTSK0xLp88N+IaGZnHsputPPVbdGZoAtx4jwNeRm9TeIkQ6w3VEe8m3EgjH/viQIZ28daBbeTRQaj7qZFtoBkaY1rNpjkgvf7emk5Mn2/RPOoBuS8G1HGABzMTosu5mkBRE7rCGm9Vk1ApcOvX7y2cwj5pQAZrjgQVIRd0D0RlgUPUn3bDp4w6iZnhIfTjCPM5I6wGCS/XFsLqxk0Sydbxe7FYAwT/16EfBOXntwHVs0dUQeAL9mjYNJ6WPU7+Z8u35sKaTk8EZ4wLQnDjrNIFYxTFiCRplERyY72ENN6tTbQMVoVXLU23qqiMmxQVyjWr/5puuVUHljeBQt1DsADSEUnV9eBbOenag+xFJV5hW8zd1td41C/s0X7Q09PfHNz8F59zsoMUx+0gabLGHTVyEBkSpiH4GNe94NYeXc9FBU2qwC1pUQQJx2j2owRpoRGPTZO7dmm5WpUNhVSH8qnR466gBFFpAR59Zk3igILcMsbEArqVxn4pkJHJdQDiq1P5ieADNW7DEMTzQ0U+yW2C7GJtVHtWOnbxzUOi3qGloaUOPUjoNszWHWtGBddb4bk0fJ9vOkKOmO7HCGwgcu6UbaAKIcVZ2WNPLghTk1nQgEe2OFGh0GKru4IzrHg2JVTTekxZtOv4ZJyJx3Bu7mr/8Hw==\", BinaryEncoding.Base64), Compression.Deflate),",
+                "    Rows = Csv.Document(Raw, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"customer\", type text}, {\"scenario\", type text}, {\"sensitivity\", type text}, {\"price\", type number}, {\"market\", type number}, {\"gap\", type number}, {\"units\", type number}, {\"contribution\", type number}, {\"change\", type number}, {\"in_range\", type number}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

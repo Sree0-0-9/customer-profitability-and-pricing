@@ -4,6 +4,8 @@
 
 ## Start here
 
+**New analysis:** [Competitor pricing and demand elasticity](market/README.md). Compare four renewal options across all 30 synthetic accounts in `market/Dashboard.html`. The independent market simulation tests volume assumptions rather than measuring actual client demand.
+
 Open [Pricing.xlsx](Pricing.xlsx) in Excel and adjust the target margin on Summary. Check customer C15 against [the SQL analysis](economics.sql) before changing a discount.
 
 [Download the complete project (ZIP)](https://github.com/Sree0-0-9/customer-profitability-and-pricing/archive/refs/heads/main.zip)
