@@ -10,7 +10,7 @@ Open [Pricing.xlsx](Pricing.xlsx) in Excel and adjust the target margin on Summa
 
 [Download the complete project (ZIP)](https://github.com/Sree0-0-9/customer-profitability-and-pricing/archive/refs/heads/main.zip)
 
-The offline example is ready to explore. Power BI definitions were checked against their schemas, but the report has not been tested in Power BI Desktop.
+[Open the standalone Power BI report](PowerBI/Customer_Economics.pbix). The PBIX contains the refreshed synthetic snapshot and the revised Desktop layout.
 
 [Open the pricing model](Pricing.xlsx). Thirty customers generated NZ$590,450.67 of sales and NZ$152,522.54 of contribution after product cost, freight and support. Six lost money. The weighted contribution margin is 25.83%, not an average of customer margins.
 
