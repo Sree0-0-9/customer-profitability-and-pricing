@@ -2,6 +2,16 @@
 
 **Sreenath Suman | Independent synthetic case.** Model a fictional NZ distributor's 2026 orders. No employer accounts or real customer data.
 
+## Power BI dashboards
+
+### Customer profitability by channel
+
+[![Power BI: channel sales, contribution margins and loss making accounts with individual customer results](screenshots/Customer_Economics.png)](screenshots/Customer_Economics.png?raw=true)
+
+### Pricing scenarios and demand
+
+[![Power BI: estimated contribution, change from current pricing and demand under four quote scenarios](market/screenshots/Pricing_Scenarios.png)](market/screenshots/Pricing_Scenarios.png?raw=true)
+
 ## Start here
 
 **New analysis:** [Competitor pricing and demand elasticity](market/README.md). Compare four renewal options across all 30 synthetic accounts in `market/Dashboard.html`. The independent market simulation tests volume assumptions rather than measuring actual client demand.

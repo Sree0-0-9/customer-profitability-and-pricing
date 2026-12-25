@@ -1,5 +1,7 @@
 # Customer economics | Power BI source
 
+[![Power BI: channel sales, contribution margins and loss making accounts with individual customer results](../screenshots/Customer_Economics.png)](../screenshots/Customer_Economics.png?raw=true)
+
 Open [the standalone PBIX](Customer_Economics.pbix) in Power BI Desktop to view the revised report with data loaded. The PBIP files below are the original editable source.
 
 Independent simulation by Sreenath Suman. Extract the entire project before opening Clients.pbip in Power BI Desktop with project and enhanced report support. Keep both sibling folders. Select Refresh to load the synthetic snapshot; no service account or external file path is required.

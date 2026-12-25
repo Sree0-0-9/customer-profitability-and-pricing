@@ -19,6 +19,10 @@ At a 20% margin the required price is 19.6% above the synthetic benchmark. Estim
 
 All costs scale with units, including delivery and support. Volumes are expected values rounded for display. This is a sensitivity test, not a validated customer forecast.
 
+## Power BI dashboard
+
+[![Power BI: estimated contribution, change from current pricing and demand under four quote scenarios](screenshots/Pricing_Scenarios.png)](screenshots/Pricing_Scenarios.png?raw=true)
+
 ## Explore
 
 ![Competitor pricing and demand elasticity dashboard](Preview.png)

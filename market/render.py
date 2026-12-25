@@ -165,6 +165,10 @@ def render(root):
 
 {v['note']}
 
+## Power BI dashboard
+
+[![Power BI: estimated contribution, change from current pricing and demand under four quote scenarios](screenshots/Pricing_Scenarios.png)](screenshots/Pricing_Scenarios.png?raw=true)
+
 ## Explore
 
 ![{TITLES[i]} dashboard](Preview.png)
