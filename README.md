@@ -12,6 +12,10 @@
 
 [![Power BI: estimated contribution, change from current pricing and demand under four quote scenarios](market/screenshots/Pricing_Scenarios.png)](market/screenshots/Pricing_Scenarios.png?raw=true)
 
+## Data quality checks
+
+All 996 order IDs and 30 customer IDs in the account summary were unique at their respective levels. Account sales, costs and contribution matched the pricing workbook.
+
 ## Start here
 
 **New analysis:** [Competitor pricing and demand elasticity](market/README.md). Compare four renewal options across all 30 synthetic accounts in `market/Dashboard.html`. The independent market simulation tests volume assumptions rather than measuring actual client demand.

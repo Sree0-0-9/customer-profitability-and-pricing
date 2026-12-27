@@ -23,6 +23,10 @@ All costs scale with units, including delivery and support. Volumes are expected
 
 [![Power BI: estimated contribution, change from current pricing and demand under four quote scenarios](screenshots/Pricing_Scenarios.png)](screenshots/Pricing_Scenarios.png?raw=true)
 
+## Data quality checks
+
+All 120 customer and quote combinations were unique. The 30 current quotes had zero change against themselves. The sensitivity file contains separate assumptions, not extra customers.
+
 ## Explore
 
 ![Competitor pricing and demand elasticity dashboard](Preview.png)
